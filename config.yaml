@@ -1,0 +1,27 @@
+# mode: "sim"  -> simulated cohorts with planted subgroups (validation + power)
+# mode: "real" -> your own pseudobulk tables (genes x samples, raw counts, TSV)
+mode: sim
+
+real:
+  tissue_counts:    data/tissue_stromal_pseudobulk.tsv     # eutopic/lesion stromal, one column per donor
+  menstrual_counts: data/menstrual_stromal_pseudobulk.tsv  # menstrual-fluid stromal, one column per donor
+  signature:        data/signature_genes.txt               # one gene symbol per line (e.g. responder-vs-non-responder DEGs)
+
+sim:
+  n_tissue: 60
+  n_menstrual: 30
+  attenuation: 0.5     # fraction of the tissue effect that survives in menstrual fluid (1 = identical, 0 = none)
+  effect_log2fc: 0.4   # subgroup log2FC on signature genes in tissue (deliberately modest)
+  n_genes: 2000
+  n_signature: 200
+  n_decoys: 100        # non-informative genes mixed into the signature list
+  dispersion: 0.15
+  seed: 1
+
+power:
+  n_menstrual: [10, 15, 20, 30, 40, 60]
+  attenuation: [0.0, 0.1, 0.2, 0.35, 0.5, 1.0]
+  reps: 200
+  alpha: 0.05
+
+n_perm: 10000

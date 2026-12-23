@@ -1,0 +1,12 @@
+{
+  "n_tissue": 60,
+  "n_menstrual": 30,
+  "n_signature_genes_used": 300,
+  "ari": 0.33756345177664976,
+  "p_fisher": 0.002509271679949498,
+  "abs_kendall_tau": 0.6275862068965518,
+  "p_axis_perm": 0.002,
+  "p_ari_perm": 0.0025997400259974,
+  "tissue_ari_vs_truth": 0.9333154537269401,
+  "menstrual_accuracy_vs_truth": 0.9
+}
